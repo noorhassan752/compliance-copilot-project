@@ -1,0 +1,29 @@
+# Render Blueprint - optional. You can also create the service by hand (see docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: compliance-copilot-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false   # paste your Supabase Session pooler URL in the dashboard
+      - key: ALLOWED_ORIGINS
+        sync: false   # your Vercel URL, e.g. https://skill-passport.vercel.app
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SEED_DEMO_DATA
+        value: "true"
